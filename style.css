@@ -1,0 +1,480 @@
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: #704d5d;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 220, 235, 0.75), transparent 55%),
+        radial-gradient(ellipse at 10% 10%, #fff4f8, transparent 45%),
+        linear-gradient(135deg, #fffdfb, #fff1f6, #fffafc);
+    overflow-x: hidden;
+    position: relative;
+    border: none;
+}
+
+/* Soft light rays */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    pointer-events: none;
+    background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(255, 255, 255, 0.24) 0deg 7deg,
+        transparent 7deg 18deg
+    );
+    animation: rays 35s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rays {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Sparkles and falling hearts */
+.sparkles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+        radial-gradient(circle, white 1.5px, transparent 2px),
+        radial-gradient(circle, #ffc5dc 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 2px, transparent 3px);
+    background-size: 110px 110px, 160px 160px, 220px 220px;
+    background-position: 0 0, 50px 70px, 100px 30px;
+    animation: sparkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: 0.35; }
+    to { opacity: 0.9; }
+}
+
+/* Falling pink hearts */
+.falling-heart {
+    position: absolute;
+    top: -35px;
+    color: #f28bb5;
+    opacity: 0;
+    animation: heartFall linear infinite;
+    text-shadow: 0 0 8px rgba(242, 139, 181, 0.25);
+}
+
+@keyframes heartFall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* Main game */
+.game {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 30px, 1000px);
+    margin: auto;
+    padding: 35px 0 20px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+.small-title {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #c58ba5;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: #bd7898;
+    font-weight: normal;
+    text-shadow: 0 3px 15px rgba(255, 180, 210, 0.35);
+}
+
+/* Character scene */
+.scene {
+    min-height: 440px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 15px 10px 0;
+    position: relative;
+}
+
+.characters {
+    width: 100%;
+    min-height: 420px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(10px, 8vw, 100px);
+}
+
+.characters img {
+    height: 400px;
+    max-width: 43%;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 8px 12px rgba(170, 110, 140, 0.12));
+    animation: appear 0.8s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enlarge only the shy girl image */
+.characters img#girl.shy {
+    animation: appearShy 0.8s ease both;
+    transform-origin: center bottom;
+}
+
+@keyframes appearShy {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(1.4);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(8px) scale(1.4);
+    }
+}
+
+/* Single image scenes: treatment and kiss */
+.characters.single {
+    justify-content: center;
+    align-items: center;
+}
+
+.characters.single img {
+    width: 78%;
+    max-width: 520px;
+    height: 400px;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+/* Duaa leaving */
+.characters.leaving img {
+    display: none;
+}
+
+.characters.leaving img#boy {
+    display: block;
+}
+
+/* Dialogue box */
+.dialogue-box {
+    width: min(100%, 650px);
+    margin: 15px auto 0;
+    padding: 22px 25px;
+    border: 1px solid rgba(220, 165, 190, 0.55);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 8px 30px rgba(194, 133, 160, 0.12);
+    backdrop-filter: blur(8px);
+}
+
+#speaker {
+    font-family: Arial, sans-serif;
+    color: #c17b9b;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+#dialogue {
+    font-size: clamp(17px, 3vw, 21px);
+    line-height: 1.6;
+    min-height: 35px;
+    color: #765467;
+}
+
+/* Button */
+button {
+    margin-top: 18px;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #e9a9c5, #d98eb1);
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(210, 135, 170, 0.25);
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(210, 135, 170, 0.35);
+}
+
+footer {
+    margin-top: 22px;
+    color: #c99bb0;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Music player */
+.music-player {
+    width: min(100%, 360px);
+    margin: 28px auto 10px;
+    padding: 18px;
+    border: 1px solid rgba(220, 165, 190, 0.5);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 8px 25px rgba(194, 133, 160, 0.13);
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-player:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(194, 133, 160, 0.2);
+}
+
+.music-title {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c17b9b;
+    margin-bottom: 14px;
+}
+
+.music-player iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(220, 165, 190, 0.3);
+    border-radius: 13px;
+}
+
+.music-credit {
+    margin-top: 12px;
+    color: #bd7898;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .scene {
+        min-height: 330px;
+    }
+
+    .characters {
+        min-height: 310px;
+        gap: 8px;
+    }
+
+    .characters img {
+        height: 290px;
+        max-width: 48%;
+    }
+
+    .characters.single img {
+        height: 290px;
+        max-width: 90%;
+    }
+
+    .game {
+        padding-top: 25px;
+    }
+
+    .music-player {
+        width: min(100%, 330px);
+        padding: 14px;
+    }
+}
+
+/* Neat positioning for the first chest-treatment scene */
+.characters.treatment {
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 5px;
+}
+
+.characters.treatment img#boy {
+    width: 78%;
+    max-width: 520px;
+    height: 400px;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+/* ================================= */
+/* PASSWORD SCREEN */
+/* ================================= */
+
+.password-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at top, #ffe4ef, transparent 60%),
+        #fff4f8;
+}
+
+.password-card {
+    width: 100%;
+    max-width: 350px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid #ffd0e2;
+    border-radius: 28px;
+    box-shadow: 0 10px 35px rgba(214, 51, 132, 0.12);
+}
+
+.password-decoration {
+    color: #e58ab0;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.password-card h1 {
+    color: #d63384;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.password-subtitle {
+    margin-top: 12px;
+    color: #a66b85;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* Password circles */
+.password-display {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.password-dot {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #e8a2bf;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #805323;
+    font-size: 19px;
+    font-family: Georgia, serif;
+    transition: 0.25s ease;
+}
+
+.password-dot.filled {
+    background: #f6d77c;
+    border-color: #e7bd55;
+    color: #805323;
+    box-shadow: 0 3px 12px rgba(231, 189, 85, 0.3);
+    transform: scale(1.08);
+}
+
+/* Number keypad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 13px;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+.key {
+    width: 58px;
+    height: 58px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid #ffd0e2;
+    border-radius: 50%;
+    background: #ffe6f0;
+    color: #c43b7b;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: none;
+}
+
+.key:hover {
+    background: #ffd0e2;
+    transform: scale(1.07);
+}
+
+.key:active {
+    transform: scale(0.94);
+}
+
+.delete-key {
+    font-size: 23px;
+    background: #fff1f6;
+}
+
+.password-message {
+    min-height: 20px;
+    margin-top: 24px;
+    color: #c46b91;
+    font-size: 12px;
+}
+
+.password-footer {
+    margin-top: 18px;
+    color: #d99ab5;
+    font-size: 11px;
+}
+
+/* Hide the game until the password is correct */
+.game {
+    display: none;
+}
+
+body.unlocked .game {
+    display: block;
+}
+```
